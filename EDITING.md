@@ -25,6 +25,7 @@ Small text fixes can still be made directly in these files (below), but the next
 | Fiamma pitch presentation (private, not indexed) | `fiamma/index.html` (images in `fiamma/ref/`) |
 | Rise presentation (private, not indexed, animated deck) | `rise/index.html` (photos and logos in `rise/img/`, animation engine `rise/gsap.min.js`) |
 | Art (main menu page; images in `img/art/`; this page lives in the repo, not the canvas, and the export adds its menu link) | `art.html` |
+| Fashion (main menu page after Art; images in `img/fashion/`, plus the serpent bag and glasses from `img/art/`; lives in the repo like Art, and the export adds its menu link) | `fashion.html` |
 | Project pages | `work-reverra.html`, `work-mtrx.html`, `work-zlushy.html`, `work-amazingbotanicals.html`, `work-xomox.html`, `work-faceallies.html`, `work-highrollers.html`, `work-ironsky.html`, `work-farrahmoan.html`, `work-kronton.html`, `work-jive.html`, `work-neuromancer.html`, `work-cornucopia.html`, `work-bioloft.html` |
 
 ## Quick edits on github.com (no tools needed)
@@ -49,6 +50,7 @@ All images are in `img/v2/`. A new image you add on the canvas needs to be copie
 - **Gallery image position:** on **Home A**, under "Preview images (sitewide)":
   - "<Project> crop" moves an image **up/down**.
   - "<Project> crop X" moves it **left/right**.
+- **Menu order:** Art, then Fashion right under it, then the rest shortest to longest (Resume, Process, Contact, Portfolios). The export sorts it automatically.
 - **Process menu color:** orange `#F26A21`. Pink, teal, and indigo are taken by the other menu items. To change it, search the pages for `c-orange{color:#F26A21}`.
 
 ## Site-wide extras

@@ -38,6 +38,16 @@ def head(slug, title):
             + '<script>try{var n=(performance.getEntriesByType("navigation")[0]||{}).type,r=document.referrer,i=false;try{i=!!r&&new URL(r).origin===location.origin}catch(e){}if(n==="reload"||(!i&&n!=="back_forward"))document.documentElement.classList.add("sk-load")}catch(e){}</script>\n'
             + '<script src="site.js" defer></script>\n')
 
+# menu: Art, then Fashion, then the rest shortest (top) to longest (bottom)
+NAV_RE = re.compile(r'(<nav aria-label="Main" class="hn"[^>]*>\n)((?:<a class="nv"[^\n]*</a>\n)+)(</nav>)')
+def sort_nav(t):
+    def fix(m):
+        links = re.findall(r'<a class="nv"[^\n]*</a>\n', m.group(2))
+        name = lambda a: re.search(r'<span class="nv-s">([^<]*)</span>', a).group(1)
+        key = lambda a: ({'Art': 0, 'Fashion': 1}.get(name(a), 2), len(name(a)))
+        return m.group(1) + ''.join(sorted(links, key=key)) + m.group(3)
+    return NAV_RE.sub(fix, t)
+
 def convert(name, slug):
     t = open(os.path.join(SRC, name + '.dc.html')).read()
     # data fetched by pages (sitewide previews, Let's talk sync) must hit the real page files
@@ -55,6 +65,11 @@ def convert(name, slug):
     if 'class="nv" href="art.html"' not in t:
         t = re.sub(r'(<a class="nv" href="portfolios\.html"[^>]*>.*?</a>\n)',
                    lambda m: m.group(1) + '<a class="nv" href="art.html"><span class="nv-s">Art</span><span class="nv-l c-yellow" aria-hidden="true"><span>Art&nbsp;Art&nbsp;Art&nbsp;Art&nbsp;Art&nbsp;Art&nbsp;</span></span></a>\n', t, count=1, flags=re.S)
+    # Fashion is also a repo page (fashion.html): its menu link goes right after Art
+    if 'class="nv" href="fashion.html"' not in t:
+        t = re.sub(r'(<a class="nv" href="art\.html"[^>]*>.*?</a>\n)',
+                   lambda m: m.group(1) + '<a class="nv" href="fashion.html"><span class="nv-s">Fashion</span><span class="nv-l c-lime" aria-hidden="true"><span>Fashion&nbsp;Fashion&nbsp;Fashion&nbsp;Fashion&nbsp;</span></span></a>\n', t, count=1, flags=re.S)
+    t = sort_nav(t)
     title = 'Skyler Kapel — Design' if slug in ('index', 'home-a', 'home-b', 'home-d') else TITLES.get(slug, re.search(r'<title>([^<]*)</title>', t).group(1)) + ' — Skyler Kapel'
     t = re.sub(r'<title>[^<]*</title>', '<title>' + html.escape(title) + '</title>', t, count=1)
     t = t.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + head(slug, title), 1)

@@ -90,3 +90,6 @@ input, textarea, [contenteditable], a[href^="mailto"], a[href^="tel"] { -webkit-
 
 /* nav item colors: Art */
 .c-yellow{color:#E8B100}
+
+/* Fashion menu color */
+.c-lime{color:#8DC63F}
