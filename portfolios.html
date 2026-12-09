@@ -135,6 +135,32 @@ a{color:inherit}a:hover{color:#ED217C}
 .bk-nav:disabled{opacity:.3;cursor:default;transform:none;background:transparent;color:#fff}
 .bk-fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4px}
 .bk-fb img{max-width:50%;max-height:100%;object-fit:contain;background:#111}
+</style>
+</helmet>
+<div class="{{rootCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+<header class="hdr">
+<a href="index.html" aria-label="Home" style="display: block; line-height: 0">
+<img class="logo" src="/_blob/9d529029643a2387a5634c97af8e0ced" alt="sk" style="height: 58px; width: auto; display: block">
+</a>
+<nav aria-label="Main" class="hn" style="display: flex; flex-direction: column; align-items: flex-end; font-size: 24px">
+<a class="nv" href="art.html"><span class="nv-s">Art</span><span class="nv-l c-yellow" aria-hidden="true"><span>Art&nbsp;Art&nbsp;Art&nbsp;Art&nbsp;Art&nbsp;Art&nbsp;</span></span></a>
+<a class="nv" href="fashion.html"><span class="nv-s">Fashion</span><span class="nv-l c-lime" aria-hidden="true"><span>Fashion&nbsp;Fashion&nbsp;Fashion&nbsp;Fashion&nbsp;</span></span></a>
+<a class="nv" href="resume.html"><span class="nv-s">Resume</span><span class="nv-l c-teal" aria-hidden="true"><span>Resume&nbsp;Resume&nbsp;Resume&nbsp;Resume&nbsp;</span></span></a>
+<a class="nv" href="process.html"><span class="nv-s">Process</span><span class="nv-l c-orange" aria-hidden="true"><span>Process&nbsp;Process&nbsp;Process&nbsp;Process&nbsp;</span></span></a>
+<a class="nv" href="contact.html"><span class="nv-s">Contact</span><span class="nv-l c-pink" aria-hidden="true"><span>Contact&nbsp;Contact&nbsp;Contact&nbsp;Contact&nbsp;</span></span></a>
+<a class="nv" href="portfolios.html" aria-current="page"><span class="nv-s">Portfolios</span><span class="nv-l c-indigo" aria-hidden="true"><span>Portfolios&nbsp;Portfolios&nbsp;Portfolios&nbsp;Portfolios&nbsp;</span></span></a>
+</nav>
+</header>
+<sc-if value="{{txOn}}" hint-placeholder-val="{{ true }}">
+<div ref="{{ckRef}}" aria-hidden="true" style="height: {{tx.h}}px; background-color: {{tx.bg}}; background-image: {{tx.img}}; background-size: {{tx.size}}"></div>
+</sc-if>
+<main class="wrap">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span class="b lbl mut" style="font-size: 12px">Selected work</span>
+<h1 class="h" style="margin: 0; font-size: min(120px, 13vw)">Portfolios</h1>
+</div>
+<!-- Work samples: lives in the repo, not the canvas. tools/export.py re-inserts this block into portfolios.html on every export. -->
+<style>
 /* Work samples capsules */
 .ws-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .ws-cap{--c:#000;position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 26px;box-sizing:border-box;border-radius:999px;border:1.5px solid var(--c);background:#fff;color:#000;text-decoration:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s;animation:wsIn .7s cubic-bezier(.2,.7,.2,1) both}
@@ -162,29 +188,6 @@ a{color:inherit}a:hover{color:#ED217C}
 @media (max-width:760px){.ws-row{grid-template-columns:minmax(0,1fr)}.ws-cap{min-height:64px;padding:12px 20px}.ws-master{min-height:76px}}
 @media (prefers-reduced-motion:reduce){.ws-cap,.ws-cap::before,.ws-master::before{animation:none}}
 </style>
-</helmet>
-<div class="{{rootCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
-<header class="hdr">
-<a href="index.html" aria-label="Home" style="display: block; line-height: 0">
-<img class="logo" src="/_blob/9d529029643a2387a5634c97af8e0ced" alt="sk" style="height: 58px; width: auto; display: block">
-</a>
-<nav aria-label="Main" class="hn" style="display: flex; flex-direction: column; align-items: flex-end; font-size: 24px">
-<a class="nv" href="art.html"><span class="nv-s">Art</span><span class="nv-l c-yellow" aria-hidden="true"><span>Art&nbsp;Art&nbsp;Art&nbsp;Art&nbsp;Art&nbsp;Art&nbsp;</span></span></a>
-<a class="nv" href="fashion.html"><span class="nv-s">Fashion</span><span class="nv-l c-lime" aria-hidden="true"><span>Fashion&nbsp;Fashion&nbsp;Fashion&nbsp;Fashion&nbsp;</span></span></a>
-<a class="nv" href="resume.html"><span class="nv-s">Resume</span><span class="nv-l c-teal" aria-hidden="true"><span>Resume&nbsp;Resume&nbsp;Resume&nbsp;Resume&nbsp;</span></span></a>
-<a class="nv" href="process.html"><span class="nv-s">Process</span><span class="nv-l c-orange" aria-hidden="true"><span>Process&nbsp;Process&nbsp;Process&nbsp;Process&nbsp;</span></span></a>
-<a class="nv" href="contact.html"><span class="nv-s">Contact</span><span class="nv-l c-pink" aria-hidden="true"><span>Contact&nbsp;Contact&nbsp;Contact&nbsp;Contact&nbsp;</span></span></a>
-<a class="nv" href="portfolios.html" aria-current="page"><span class="nv-s">Portfolios</span><span class="nv-l c-indigo" aria-hidden="true"><span>Portfolios&nbsp;Portfolios&nbsp;Portfolios&nbsp;Portfolios&nbsp;</span></span></a>
-</nav>
-</header>
-<sc-if value="{{txOn}}" hint-placeholder-val="{{ true }}">
-<div ref="{{ckRef}}" aria-hidden="true" style="height: {{tx.h}}px; background-color: {{tx.bg}}; background-image: {{tx.img}}; background-size: {{tx.size}}"></div>
-</sc-if>
-<main class="wrap">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<span class="b lbl mut" style="font-size: 12px">Selected work</span>
-<h1 class="h" style="margin: 0; font-size: min(120px, 13vw)">Portfolios</h1>
-</div>
 <section id="work-samples" aria-label="Work samples" style="display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="margin: 0; font-size: 56px">Work samples</h2><span class="b lbl mut" style="font-size: 12px">PDF · opens in a new tab</span></div>
 <div class="ws-row">

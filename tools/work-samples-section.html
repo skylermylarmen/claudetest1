@@ -1,0 +1,38 @@
+<!-- Work samples: lives in the repo, not the canvas. tools/export.py re-inserts this block into portfolios.html on every export. -->
+<style>
+/* Work samples capsules */
+.ws-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ws-cap{--c:#000;position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 26px;box-sizing:border-box;border-radius:999px;border:1.5px solid var(--c);background:#fff;color:#000;text-decoration:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s;animation:wsIn .7s cubic-bezier(.2,.7,.2,1) both}
+.ws-cap::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;animation:wsGlow 3.6s ease-in-out infinite}
+.ws-cap:hover,.ws-cap:focus-visible{background:var(--c);color:#fff;transform:translateY(-3px)}
+.ws-cap:focus-visible{outline:3px solid var(--c);outline-offset:4px}
+.ws-dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);transition:background .25s}
+.ws-cap:hover .ws-dot,.ws-cap:focus-visible .ws-dot{background:#fff}
+.ws-t{flex:1;font-size:clamp(17px,1.7vw,22px);line-height:1.05}
+.ws-n{flex:none;font-size:11px;opacity:.68}
+.ws-ar{flex:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.ws-cap:hover .ws-ar{transform:translate(2px,-2px)}
+.ws-teal{--c:#13A89E}.ws-pink{--c:#ED217C;animation-delay:.08s}.ws-orange{--c:#F26A21;animation-delay:.16s}
+.ws-pink::before{animation-delay:1.2s}.ws-orange::before{animation-delay:2.4s}
+.ws-master{background:#0c0c0c;color:#fff;border:0;min-height:88px;animation-delay:.24s}
+.ws-master::before{inset:6px 10%;background:linear-gradient(90deg,#13A89E,#ED217C,#F26A21);filter:blur(16px);opacity:.35;animation:wsBloom 4.8s ease-in-out infinite}
+.ws-master::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0c0c0c;z-index:-1}
+.ws-master:hover,.ws-master:focus-visible{background:#0c0c0c;color:#fff}
+.ws-master:hover::before{opacity:.85}
+.ws-dots{flex:none;display:flex;gap:6px}
+.ws-dots i{width:12px;height:12px;border-radius:50%}
+@keyframes wsIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes wsGlow{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 22px 0 var(--c)}}
+@keyframes wsBloom{0%,100%{opacity:.3;transform:scaleX(.9)}50%{opacity:.7;transform:scaleX(1)}}
+@media (max-width:760px){.ws-row{grid-template-columns:minmax(0,1fr)}.ws-cap{min-height:64px;padding:12px 20px}.ws-master{min-height:76px}}
+@media (prefers-reduced-motion:reduce){.ws-cap,.ws-cap::before,.ws-master::before{animation:none}}
+</style>
+<section id="work-samples" aria-label="Work samples" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="h" style="margin: 0; font-size: 56px">Work samples</h2><span class="b lbl mut" style="font-size: 12px">PDF · opens in a new tab</span></div>
+<div class="ws-row">
+<a class="ws-cap ws-teal" href="docs/work-samples/Skyler-Kapel-Work-Sample-Fashion-Accessories.pdf" target="_blank" rel="noopener"><span class="ws-dot" aria-hidden="true"></span><span class="ws-t h">Fashion &amp; Accessories</span><span class="ws-n b lbl">15 pp.</span><svg class="ws-ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<a class="ws-cap ws-pink" href="docs/work-samples/Skyler-Kapel-Work-Sample-Packaging-Branding.pdf" target="_blank" rel="noopener"><span class="ws-dot" aria-hidden="true"></span><span class="ws-t h">Packaging &amp; Branding</span><span class="ws-n b lbl">12 pp.</span><svg class="ws-ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<a class="ws-cap ws-orange" href="docs/work-samples/Skyler-Kapel-Work-Sample-Product-Design-Development.pdf" target="_blank" rel="noopener"><span class="ws-dot" aria-hidden="true"></span><span class="ws-t h">Product Design &amp; Development</span><span class="ws-n b lbl">21 pp.</span><svg class="ws-ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
+<a class="ws-cap ws-master" href="docs/work-samples/Skyler-Kapel-Work-Sample-Master.pdf" target="_blank" rel="noopener"><span class="ws-dots" aria-hidden="true"><i style="background:#13A89E"></i><i style="background:#ED217C"></i><i style="background:#F26A21"></i></span><span class="ws-t h">Master work sample</span><span class="ws-n b lbl">All three · 43 pp.</span><svg class="ws-ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</section>

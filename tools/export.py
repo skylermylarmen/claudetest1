@@ -69,6 +69,10 @@ def convert(name, slug):
     if 'class="nv" href="fashion.html"' not in t:
         t = re.sub(r'(<a class="nv" href="art\.html"[^>]*>.*?</a>\n)',
                    lambda m: m.group(1) + '<a class="nv" href="fashion.html"><span class="nv-s">Fashion</span><span class="nv-l c-lime" aria-hidden="true"><span>Fashion&nbsp;Fashion&nbsp;Fashion&nbsp;Fashion&nbsp;</span></span></a>\n', t, count=1, flags=re.S)
+    # Work samples (Portfolios): lives in the repo, not the canvas. Re-insert it under the Portfolios title on every export
+    if slug == 'portfolios' and 'id="work-samples"' not in t:
+        ws = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work-samples-section.html')).read()
+        t = re.sub(r'(>Portfolios</h1>\n</div>\n)', lambda m: m.group(1) + ws, t, count=1)
     t = sort_nav(t)
     title = 'Skyler Kapel — Design' if slug in ('index', 'home-a', 'home-b', 'home-d') else TITLES.get(slug, re.search(r'<title>([^<]*)</title>', t).group(1)) + ' — Skyler Kapel'
     t = re.sub(r'<title>[^<]*</title>', '<title>' + html.escape(title) + '</title>', t, count=1)

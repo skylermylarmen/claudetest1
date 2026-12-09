@@ -26,6 +26,7 @@ Small text fixes can still be made directly in these files (below), but the next
 | Rise presentation (private, not indexed, animated deck) | `rise/index.html` (photos and logos in `rise/img/`, animation engine `rise/gsap.min.js`) |
 | Art (main menu page; images in `img/art/`; this page lives in the repo, not the canvas, and the export adds its menu link) | `art.html` |
 | Fashion (main menu page after Art; images in `img/fashion/`, plus the serpent bag and glasses from `img/art/`; lives in the repo like Art, and the export adds its menu link) | `fashion.html` |
+| Work samples (top of Portfolios; short link skylerkapeldesign.com/work-samples set in `vercel.json`; PDFs in `docs/work-samples/`, replace a PDF with the same filename to update it; the block itself is `tools/work-samples-section.html`, which the export re-inserts so it survives canvas re-exports) | `portfolios.html` |
 | Project pages | `work-reverra.html`, `work-mtrx.html`, `work-zlushy.html`, `work-amazingbotanicals.html`, `work-xomox.html`, `work-faceallies.html`, `work-highrollers.html`, `work-ironsky.html`, `work-farrahmoan.html`, `work-kronton.html`, `work-jive.html`, `work-neuromancer.html`, `work-cornucopia.html`, `work-bioloft.html` |
 
 ## Quick edits on github.com (no tools needed)
