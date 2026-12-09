@@ -65,5 +65,12 @@
       "source": "/_blob/:id",
       "destination": "/img/v2/:id.webp"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/work-samples",
+      "destination": "/portfolios.html#work-samples",
+      "permanent": false
+    }
   ]
 }
