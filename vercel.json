@@ -71,6 +71,16 @@
       "source": "/work-samples",
       "destination": "/portfolios.html#work-samples",
       "permanent": false
+    },
+    {
+      "source": "/process.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/process",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
