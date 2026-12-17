@@ -81,11 +81,16 @@
       "source": "/process",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/ant-lisa-backstage-q7m4/:path*",
+      "destination": "/ant-lisa-backstage/:path*",
+      "permanent": false
     }
   ],
   "headers": [
     {
-      "source": "/ant-lisa-backstage-q7m4/(.*)",
+      "source": "/ant-lisa-backstage/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
