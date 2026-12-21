@@ -22,17 +22,15 @@ header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
 .links{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .ig{font-family:'Yellowtail',cursive;font-size:22px;color:#ED217C;text-decoration:none;white-space:nowrap;line-height:1}
 .ig:hover{color:#0c0c0c}
+.vt{margin:0 0 14px;text-align:center;font-weight:700;text-transform:uppercase;letter-spacing:-.02em;font-size:19px}
 .vids{display:flex;justify-content:center;gap:16px;align-items:flex-start}
 .vid{margin:0;flex:0 1 calc(80vh * 9 / 16);min-width:0}
 .vid video{display:block;width:100%;background:#0c0c0c;border-radius:14px;aspect-ratio:9/16}
-.vid figcaption{margin:12px auto 0;text-align:center;font-size:15px;line-height:1.4}
-.vid figcaption b{display:block;font-weight:700;text-transform:uppercase;letter-spacing:-.02em;font-size:17px;margin-bottom:4px}
-.vid figcaption .s{font-family:'Yellowtail',cursive;color:#ED217C;font-size:1.3em;line-height:0;vertical-align:-.04em;padding:0 .08em}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:44px auto 0;max-width:calc(80vh * 9 / 8 + 16px)}
 .grid img{display:block;width:100%;height:auto;border-radius:14px;background:#e6e0d4;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .grid img.last{grid-column:1 / -1;justify-self:center;width:calc(50% - 6px)}
 .grid img.in{opacity:1;transform:none}
-@media (max-width:600px){.wrap{padding:20px 10px 60px}.vids{flex-direction:column;align-items:center;gap:28px}.vid{flex:none;width:100%;max-width:calc(82vh * 9 / 16)}.grid{gap:8px;margin-top:32px}.grid img.last{width:calc(50% - 4px)}.grid img,.vid video{border-radius:10px}.vid figcaption{font-size:14px}.vid figcaption b{font-size:16px}}
+@media (max-width:600px){.wrap{padding:20px 10px 60px}.vids{flex-direction:column;align-items:center;gap:28px}.vid{flex:none;width:100%;max-width:calc(82vh * 9 / 16)}.grid{gap:8px;margin-top:32px}.grid img.last{width:calc(50% - 4px)}.grid img,.vid video{border-radius:10px}.vt{font-size:17px;margin-bottom:12px}}
 @media (prefers-reduced-motion:reduce){.grid img{opacity:1;transform:none;transition:none}}
 </style>
 </head>
@@ -43,14 +41,13 @@ header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
     <nav class="links"><a class="ig" href="https://www.instagram.com/shesantlisa/" target="_blank" rel="noopener">@shesantlisa</a><a class="home" href="/">Skyler Kapel</a></nav>
   </header>
 
+  <h2 class="vt">Marilyn Monroe by Nicki Minaj</h2>
   <div class="vids">
     <figure class="vid">
       <video src="/ant-lisa-backstage/cookie.mp4" poster="/ant-lisa-backstage/img/cookie-poster.webp" controls playsinline preload="metadata"></video>
-      <figcaption><b>Did y’all like my cookie?</b>getting the girls <span class="s">riled up</span> a touch</figcaption>
     </figure>
     <figure class="vid">
       <video src="/ant-lisa-backstage/nicki.mp4" poster="/ant-lisa-backstage/img/nicki-poster.webp" controls playsinline preload="metadata"></video>
-      <figcaption><b>Marilyn Monroe by Nicki Minaj</b>featuring a <span class="s">30-minute</span> makeup face</figcaption>
     </figure>
   </div>
 
