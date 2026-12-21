@@ -23,7 +23,8 @@ header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
 .ig{font-family:'Yellowtail',cursive;font-size:22px;color:#ED217C;text-decoration:none;white-space:nowrap;line-height:1}
 .ig:hover{color:#0c0c0c}
 .vid{margin:0 0 14px}
-.vid video{display:block;width:100%;max-height:86vh;margin:0 auto;background:#0c0c0c;border-radius:14px;aspect-ratio:9/16;max-width:calc(86vh * 9 / 16)}
+.pair{display:flex;justify-content:center;gap:12px}
+.vid video{display:block;flex:1 1 0;min-width:0;width:100%;max-height:86vh;background:#0c0c0c;border-radius:14px;aspect-ratio:9/16;max-width:calc(86vh * 9 / 16)}
 .vid figcaption{max-width:560px;margin:14px auto 0;text-align:center;font-size:15px;line-height:1.4}
 .vid figcaption b{display:block;font-weight:700;text-transform:uppercase;letter-spacing:-.02em;font-size:19px;margin-bottom:2px}
 .vid figcaption .s{font-family:'Yellowtail',cursive;color:#ED217C;font-size:1.15em}
@@ -32,7 +33,7 @@ header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
 .col img{display:block;width:100%;height:auto;border-radius:14px;background:#e6e0d4;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .col img.in{opacity:1;transform:none}
 footer{margin-top:44px;text-align:center;font-size:12px;text-transform:uppercase;letter-spacing:.14em;opacity:.6}
-@media (max-width:600px){.wrap{padding:20px 10px 60px}.grid,.col{gap:8px}.col img,.vid video{border-radius:10px}.vid figcaption{font-size:14px}.vid figcaption b{font-size:17px}}
+@media (max-width:600px){.wrap{padding:20px 10px 60px}.grid,.col,.pair{gap:8px}.col img,.vid video{border-radius:10px}.vid figcaption{font-size:14px}.vid figcaption b{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.col img{opacity:1;transform:none;transition:none}}
 </style>
 </head>
@@ -44,7 +45,10 @@ footer{margin-top:44px;text-align:center;font-size:12px;text-transform:uppercase
   </header>
 
   <figure class="vid">
-    <video src="/ant-lisa-backstage/marilyn.mp4" poster="/ant-lisa-backstage/img/poster.webp" controls playsinline preload="metadata"></video>
+    <div class="pair">
+      <video src="/ant-lisa-backstage/marilyn-1.mp4" poster="/ant-lisa-backstage/img/poster-1.webp" controls playsinline preload="metadata"></video>
+      <video src="/ant-lisa-backstage/marilyn-2.mp4" poster="/ant-lisa-backstage/img/poster-2.webp" controls playsinline preload="metadata"></video>
+    </div>
     <figcaption><b>Marilyn Monroe by Nicki Minaj</b>featuring a <span class="s">30-minute</span> makeup face and an <span style="white-space:nowrap">audience-requested</span> ending</figcaption>
   </figure>
 
